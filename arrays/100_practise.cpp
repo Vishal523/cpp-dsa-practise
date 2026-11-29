@@ -2,19 +2,10 @@
 #include<vector>
 using namespace std;
 
-bool searchMatrix(vector<vector<int>>& matrix, int target) {
-    int m = matrix.size(), n = matrix[0].size();
-
-    int r = 0, c = n-1;
-    while(r < m && c >= 0) {
-        if(target == matrix[r][c]) {
-            return ;
-        } else if (target > matrix[r][c]) {
-            r++;
-        } else {
-            c--;
-        }
+string removeOccurance(string s, string part) {
+    while(s.length() > 0 && s.find(part) < s.length()) {
+        s.erase(s.find(part), part.length());
     }
 
-    return false;
+    return s;
 }
