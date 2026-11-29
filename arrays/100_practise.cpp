@@ -2,10 +2,20 @@
 #include<vector>
 using namespace std;
 
-string removeOccurance(string s, string part) {
-    while(s.length() > 0 && s.find(part) < s.length()) {
-        s.erase(s.find(part), part.length());
+int findDuplicate(vector<int>& arr) {
+    int slow = arr[0], fast = arr[0];
+
+    do {
+        slow = arr[slow];
+        fast = arr[arr[fast]];
+    } while (slow != fast);
+
+    slow = 0;
+
+    while (slow != fast) {
+        slow = arr[slow];
+        fast = arr[fast];
     }
 
-    return s;
+    return slow;
 }
