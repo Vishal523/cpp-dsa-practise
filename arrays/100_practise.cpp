@@ -2,20 +2,19 @@
 #include<vector>
 using namespace std;
 
-int findDuplicate(vector<int>& arr) {
-    int slow = arr[0], fast = arr[0];
+bool matrix(vector<vector<int>>& matrix, int target) {
+    int m = matrix.size(), n = matrix[0].size();
 
-    do {
-        slow = arr[slow];
-        fast = arr[arr[fast]];
-    } while (slow != fast);
-
-    slow = 0;
-
-    while (slow != fast) {
-        slow = arr[slow];
-        fast = arr[fast];
+    int r = 0, c = n-1;
+    while(r < m && c>= 0) {
+        if(target == matrix[r][c]) {
+            return true;
+        } else if (target > matrix[r][c]) {
+            r++;
+        } else {
+            c--;
+        }
     }
 
-    return slow;
+    return false;
 }
