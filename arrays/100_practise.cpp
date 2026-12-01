@@ -2,26 +2,16 @@
 #include<vector>
 using namespace std;
 
-void nextPermutation(vector<int> A) {
-    int pivot = -1, n = A.size();
+int maxProfit(vector<int>& prices) {
+    int maxProfit = 0, bestBuy = prices[0];
 
-    for(int i=n-2; i>=0; i--) {
-        if (A[i] < A[i+1]) {
-            pivot = i;
-            break;
+    for (int i=1; i<prices.size(); i++) {
+        if (prices[i] > bestBuy) {
+            maxProfit = max(maxProfit, prices[i] - bestBuy);
         }
+
+        bestBuy = min(bestBuy, prices[i]);
     }
 
-    if (pivot == -1) {
-        reverse(A.begin(), A.end());
-        return;
-    }
-
-    for (int i=n-1; i>pivot; i--) {
-        if (A[i] > A[pivot]) {
-            swap(A[i], A[pivot]);
-        }
-    }
-
-    reverse(A.begin() + pivot + 1, A.end());
+    return maxProfit;
 }
