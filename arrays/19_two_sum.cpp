@@ -17,18 +17,22 @@
 #include<vector>
 using namespace std;
 
-int singleNumber(vector<int>& nums) {
-    int ans = 0;
+vector<int> twoSum(vector<int>& arr, int target) {
+    unordered_map<int, int> m;
+    vector<int> ans;
 
-    for (int val : nums) {
-        ans ^= val;
+    for (int i=0; i<arr.size(); i++) {
+        int first = arr[i];
+        int second = target - first;
+
+        if(m.find(second) != m.end()) {
+            ans.push_back(i);
+            ans.push_back(m[second]);
+            break;
+        }
+
+        m[first] = i;
     }
 
     return ans;
-}
-
-int main() {
-    vector<int> nums = {1,2,1,2,3};
-    cout << "single number in the array is = " << singleNumber(nums) << endl;
-    return 0;
 }
