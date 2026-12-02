@@ -2,20 +2,27 @@
 #include<vector>
 using namespace std;
 
-int peakIndexInMountain(vector<int>& A) {
-    int st = 0, end = A.size();
+void nextPermutation(vector<int>& A) {
+    int pivot = -1, n = A.size();
 
-    while (st <= end) {
-        int mid = st + (end - st) / 2;
+    for (int i=n-2; i>=0; i--) {
+        if (A[i] < A[i+1]) {
+            pivot = i;
+            break;
+        }
+    }
+    
+    if (pivot == -1) {
+        reverse(A.begin(), A.end());
+        return;
+    }
 
-        if (A[mid-1] < A[mid] && A[mid] > A[mid + 1]) {
-            return mid;
-        } else if (A[mid-1] < A[mid]) {
-            st++;
-        } else {
-            end--;
+    for (int i=n-1; i>pivot; i--) {
+        if (A[i] > A[pivot]) {
+            swap(A[i], A[pivot]);
+            break;
         }
     }
 
-    return -1;
+    reverse(A.begin() + pivot + 1, A.end());
 }
