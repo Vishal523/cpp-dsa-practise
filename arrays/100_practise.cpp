@@ -2,16 +2,20 @@
 #include<vector>
 using namespace std;
 
-int maxProfit(vector<int>& prices) {
-    int maxProfit = 0, bestBuy = prices[0];
+int peakIndexInMountain(vector<int>& A) {
+    int st = 0, end = A.size();
 
-    for (int i=1; i<prices.size(); i++) {
-        if (prices[i] > bestBuy) {
-            maxProfit = max(maxProfit, prices[i] - bestBuy);
+    while (st <= end) {
+        int mid = st + (end - st) / 2;
+
+        if (A[mid-1] < A[mid] && A[mid] > A[mid + 1]) {
+            return mid;
+        } else if (A[mid-1] < A[mid]) {
+            st++;
+        } else {
+            end--;
         }
-
-        bestBuy = min(bestBuy, prices[i]);
     }
 
-    return maxProfit;
+    return -1;
 }
