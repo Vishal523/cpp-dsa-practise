@@ -2,27 +2,21 @@
 #include<vector>
 using namespace std;
 
-void nextPermutation(vector<int>& A) {
-    int pivot = -1, n = A.size();
+bool matrix(vector<vector<int>> &matrix, int target) {
+    int m = matrix.size(), n = matrix[0].size();
 
-    for (int i=n-2; i>=0; i--) {
-        if (A[i] < A[i+1]) {
-            pivot = i;
-            break;
-        }
-    }
-    
-    if (pivot == -1) {
-        reverse(A.begin(), A.end());
-        return;
-    }
+    int r = 0, c = n - 1;
+    while (r < m && c >= 0) {
+        int mid = matrix[r][c];
 
-    for (int i=n-1; i>pivot; i--) {
-        if (A[i] > A[pivot]) {
-            swap(A[i], A[pivot]);
-            break;
+        if (target == matrix[r][c]) {
+            return true;
+        } else if (target >= matrix[r][c]) {
+            r++;
+        } else {
+            c--;
         }
     }
 
-    reverse(A.begin() + pivot + 1, A.end());
+    return false;
 }
