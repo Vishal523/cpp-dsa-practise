@@ -2,7 +2,7 @@
 #include<vector>
 using namespace std;
 
-bool searchInRow(vector<vector<int>>& matrix, int target) {
+bool searchInRow(vector<vector<int>>& matrix, int target, int row) {
     int n = matrix[0].size();
     int st = 0, end = n - 1;
 
