@@ -2,20 +2,19 @@
 #include<vector>
 using namespace std;
 
-int peakIndexInMountainArray(vector<int>& A) {
-    int st = 1, end = A.size() - 1;
+bool matrix(vector<vector<int>>& matrix, int target) {
+    int m = matrix.size(), n = matrix[0].size();
+    int r = 0, c = n - 1;
 
-    while (st <= end) {
-        int mid = st + (end - st) / 2;
-
-        if (A[mid-1] < A[mid] && A[mid+1] < A[mid]) {
-            return mid;
-        } else if (A[mid - 1] < A[mid]) {
-            st = mid + 1;
+    while (r < m && c >= 0) {
+        if (target == matrix[r][c]) {
+            return true;
+        } else if (target > matrix[r][c]) {
+            r++;
         } else {
-            end = mid - 1;
+            c--;
         }
     }
 
-    return -1;
+    return false;
 }
