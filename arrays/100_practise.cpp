@@ -2,17 +2,36 @@
 #include<vector>
 using namespace std;
 
-bool matrix(vector<vector<int>>& matrix, int target) {
-    int m = matrix.size(), n = matrix[0].size();
-    int r = 0, c = n - 1;
+bool searchInRow(vector<vector<int>>& matrix, int target) {
+    int n = matrix[0].size();
+    int st = 0, end = n - 1;
 
-    while (r < m && c >= 0) {
-        if (target == matrix[r][c]) {
+    while (st <= end) {
+        int mid = st + (end - st) / 2;
+
+        if (target == matrix[row][mid]) {
             return true;
-        } else if (target > matrix[r][c]) {
-            r++;
+        } else if (target > matrix[row][mid]) {
+            st = mid + 1;
         } else {
-            c--;
+            end = mid - 1;
+        }
+    }
+}
+
+bool searchInMatrix(vector<vector<int>>& matrix, int target) {
+    int m = matrix.size(), n = matrix[0].size();
+    int startRow = 0, endRow = m-1;
+
+    while (startRow <= endRow) {
+        int midRow = startRow + (endRow - startRow) / 2;
+
+        if (target >= matrix[midRow][0] && target <= matrix[midRow][n-1]) {
+            return searchInRow(matrix, target, row);
+        } else if (target >= matrix[midRow][0]) {
+            startRow = midRow + 1;
+        } else {
+            endRow = midRow - 1;
         }
     }
 
