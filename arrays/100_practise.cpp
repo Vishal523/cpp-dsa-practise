@@ -2,38 +2,20 @@
 #include<vector>
 using namespace std;
 
-bool searchInRow(vector<vector<int>>& matrix, int target, int row) {
-    int n = matrix[0].size();
-    int st = 0, end = n - 1;
+int findDuplicate(vector<int>& arr) {
+    int slow = arr[0], fast = arr[0];
 
-    while (st <= end) {
-        int mid = st + (end - st) / 2;
+    do {
+        slow = arr[slow];
+        fast = arr[arr[fast]];
+    } while ( slow != fast );
 
-        if (target == matrix[row][mid]) {
-            return true;
-        } else if (target > matrix[row][mid]) {
-            st = mid + 1;
-        } else {
-            end = mid - 1;
-        }
-    }
-}
+    slow = arr[0];
 
-bool searchInMatrix(vector<vector<int>>& matrix, int target) {
-    int m = matrix.size(), n = matrix[0].size();
-    int startRow = 0, endRow = m-1;
-
-    while (startRow <= endRow) {
-        int midRow = startRow + (endRow - startRow) / 2;
-
-        if (target >= matrix[midRow][0] && target <= matrix[midRow][n-1]) {
-            return searchInRow(matrix, target, midRow);
-        } else if (target >= matrix[midRow][0]) {
-            startRow = midRow + 1;
-        } else {
-            endRow = midRow - 1;
-        }
+    while (slow != fast) {
+        slow = arr[slow];
+        fast = arr[fast];
     }
 
-    return false;
+    return slow;
 }
