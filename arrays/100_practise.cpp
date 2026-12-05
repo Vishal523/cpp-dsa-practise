@@ -2,20 +2,27 @@
 #include<vector>
 using namespace std;
 
-int findDuplicate(vector<int>& arr) {
-    int slow = arr[0], fast = arr[0];
+void nextPermutation(vector<int>& A) {
+    int pivot = -1, n = A.size();
 
-    do {
-        slow = arr[slow];
-        fast = arr[arr[fast]];
-    } while ( slow != fast );
-
-    slow = arr[0];
-
-    while (slow != fast) {
-        slow = arr[slow];
-        fast = arr[fast];
+    for(int i=n-2; i>=0; i--) {
+        if (A[i] < A[i+1]) {
+            pivot = i;
+            break;
+        }
     }
 
-    return slow;
+    if(pivot == -1) {
+        reverse(A.begin(), A.end());
+        return;
+    }
+
+    for(int i=n-1; i>pivot; i--) {
+        if(A[i] > A[pivot]) {
+            swap(A[i], A[pivot]);
+            break;
+        }
+    }
+
+    reverse(A.begin() + pivot + 1, A.end());
 }
