@@ -2,7 +2,7 @@
 #include<vector>
 using namespace std;
 
-   bool searchInTheRow(vector<vector<int>>& matrix, int target, int row) {
+bool searchInTheRow(vector<vector<int>>& matrix, int target, int row) {
         int n = matrix[0].size();
         int st = 0, end = n - 1;
 
@@ -29,7 +29,7 @@ using namespace std;
             int midRow = startRow + (endRow - startRow) / 2;
 
             if(target >= matrix[midRow][0] && target <= matrix[midRow][n-1]) {
-                return searchInRow(matrix, target, midRow);
+                return searchInTheRow(matrix, target, midRow);
             } else if (target >= matrix[midRow][0]) {
                 startRow = midRow + 1;
             } else {
