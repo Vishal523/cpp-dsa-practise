@@ -2,27 +2,19 @@
 #include<vector>
 using namespace std;
 
-void nextPermutation(vector<int>& A) {
-    int pivot = -1, n = A.size();
+bool searchMatrix(vector<vector<int>>& matrix, int target) {
+    int m = matrix.size(), n = matrix[0].size();
+    int r = 0, c = n-1;
 
-    for(int i=n; i>=0; i--) {
-        if(A[i] < A[i+1]) {
-            pivot = i;
-            break;
+    while (r < m && c >=0 ) {
+        if(target == matrix[r][c]) {
+            return true;
+        } else if (target > matrix[r][c]) {
+            r++;
+        } else  {
+            c--;
         }
     }
 
-    if(pivot == -1) {
-        reverse(A.begin(), A.end());
-        return;
-    }
-
-    for(int i=n-1; i>=pivot; i--) {
-        if(A[i] > A[pivot]) {
-            swap(A[i], A[pivot]);
-            break;
-        }
-    }
-
-    reverse(A.begin() + pivot + 1, A.end());
+    return false;
 }
