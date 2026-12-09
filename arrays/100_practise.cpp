@@ -2,40 +2,27 @@
 #include<vector>
 using namespace std;
 
-bool searchInTheRow(vector<vector<int>>& matrix, int target, int row) {
-        int n = matrix[0].size();
-        int st = 0, end = n - 1;
+void nextPermutation(vector<int>& A) {
+    int pivot = -1, n = A.size();
 
-        while (st <= end) {
-            int mid = st + (end - st) / 2;
-
-            if(target == matrix[row][mid]) {
-                return true;
-            } else if (target > matrix[row][mid]) {
-                st = mid + 1;
-            } else {
-                end = mid - 1;
-            }
+    for(int i=n; i>=0; i--) {
+        if(A[i] < A[i+1]) {
+            pivot = i;
+            break;
         }
-
-        return false;
     }
 
-    bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int m = matrix.size(), n = matrix[0].size();
-        int startRow = 0, endRow = m - 1;
-
-        while(startRow <= endRow) {
-            int midRow = startRow + (endRow - startRow) / 2;
-
-            if(target >= matrix[midRow][0] && target <= matrix[midRow][n-1]) {
-                return searchInTheRow(matrix, target, midRow);
-            } else if (target >= matrix[midRow][0]) {
-                startRow = midRow + 1;
-            } else {
-                endRow = midRow - 1;
-            }
-        }
-
-        return false;
+    if(pivot == -1) {
+        reverse(A.begin(), A.end());
+        return;
     }
+
+    for(int i=n-1; i>=pivot; i--) {
+        if(A[i] > A[pivot]) {
+            swap(A[i], A[pivot]);
+            break;
+        }
+    }
+
+    reverse(A.begin() + pivot + 1, A.end());
+}
