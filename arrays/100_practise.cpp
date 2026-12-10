@@ -1,5 +1,9 @@
+#include<iostream>
+#include<vector>
+using namespace std
+
 unordered_map<int, int> m;
-    vector<int> ans;
+vector<int> ans;
 
     for (int i=0; i<arr.size(); i++) {
         int first = arr[i];
