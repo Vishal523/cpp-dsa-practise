@@ -1,20 +1,17 @@
-#include<iostream>
-#include<vector>
-using namespace std;
+unordered_map<int, int> m;
+    vector<int> ans;
 
-bool searchMatrix(vector<vector<int>>& matrix, int target) {
-    int m = matrix.size(), n = matrix[0].size();
-    int r = 0, c = n-1;
+    for (int i=0; i<arr.size(); i++) {
+        int first = arr[i];
+        int second = target - first;
 
-    while (r < m && c >=0 ) {
-        if(target == matrix[r][c]) {
-            return true;
-        } else if (target > matrix[r][c]) {
-            r++;
-        } else  {
-            c--;
+        if(m.find(second) != m.end()) {
+            ans.push_back(i);
+            ans.push_back(m[second]);
+            break;
         }
+
+        m[first] = i;
     }
 
-    return false;
-}
+    return ans;
