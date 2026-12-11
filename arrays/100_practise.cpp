@@ -1,8 +1,8 @@
 #include<iostream>
 #include<vector>
-using namespace std
+using namespace std;
 
-vector<int> twoSum(vector<int>& arr, int target) {
+vector<int>twoSum(vector<int>& arr, int target) {
 unordered_map<int, int> m;
 vector<int> ans;
 
