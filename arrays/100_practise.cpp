@@ -2,22 +2,20 @@
 #include<vector>
 using namespace std;
 
-vector<int>twoSum(vector<int>& arr, int target) {
-unordered_map<int, int> m;
-vector<int> ans;
+int peakIndexInMountainArray(vector<int>& A) {
+        int st = 1, end = A.size();
+        
+        while(st <= end) {
+            int mid = st + (end - st) / 2;
 
-    for (int i=0; i<arr.size(); i++) {
-        int first = arr[i];
-        int second = target - first;
-
-        if(m.find(second) != m.end()) {
-            ans.push_back(i);
-            ans.push_back(m[second]);
-            break;
+            if(A[mid - 1] < A[mid] && A[mid] > A[mid + 1]) {
+                return mid;
+            } else if (A[mid - 1] < A[mid]) {
+                st = mid + 1;
+            } else {
+                end = mid - 1;
+            }
         }
 
-        m[first] = i;
+        return -1;
     }
-
-    return ans;
-}
