@@ -2,20 +2,16 @@
 #include<vector>
 using namespace std;
 
-int peakIndexInMountainArray(vector<int>& A) {
-        int st = 1, end = A.size();
-        
-        while(st <= end) {
-            int mid = st + (end - st) / 2;
+int maxProfit(vector<int>& prices) {
+    int maxProfit = 0, bestBuy = prices[0];
 
-            if(A[mid - 1] < A[mid] && A[mid] > A[mid + 1]) {
-                return mid;
-            } else if (A[mid - 1] < A[mid]) {
-                st = mid + 1;
-            } else {
-                end = mid - 1;
-            }
+    for(int i=0; i<=prices.size(); i++) {
+        if(bestBuy > prices[i]) {
+            maxProfit = max(maxProfit, prices[i] - bestBuy);
         }
 
-        return -1;
+        bestBuy = min(bestBuy, prices[i]);
     }
+
+    return maxProfit;
+}
