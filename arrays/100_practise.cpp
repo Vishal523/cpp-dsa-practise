@@ -3,7 +3,19 @@
 using namespace std;
 
 bool searchInRow(vector<vector<int>>& matrix, int target, int row) {
-    int n = matrix
+    int n = matrix[0].size();
+    int st = 0, end = n - 1;
+
+    while(st <= end) {
+        int mid = st + (end - st) / 2;
+        if(target == matrix[row][mid]) {
+            return true;
+        } else if(target >= [row][mid]) {
+            st = mid + 1;
+        } else {
+            end = mid - 1;
+        }
+    }
 }
 
 bool searchInMatrix(vector<vector<int>>& matrix, int target) {
