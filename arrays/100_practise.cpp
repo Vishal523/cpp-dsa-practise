@@ -16,6 +16,8 @@ bool searchInRow(vector<vector<int>>& matrix, int target, int row) {
             end = mid - 1;
         }
     }
+
+    return false;
 }
 
 bool searchInMatrix(vector<vector<int>>& matrix, int target) {
@@ -32,4 +34,6 @@ bool searchInMatrix(vector<vector<int>>& matrix, int target) {
             endRow = midRow - 1;
         }
     }
+
+    return false;
 }
