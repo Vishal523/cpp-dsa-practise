@@ -10,7 +10,7 @@ bool searchInRow(vector<vector<int>>& matrix, int target, int row) {
         int mid = st + (end - st) / 2;
         if(target == matrix[row][mid]) {
             return true;
-        } else if(target >= [row][mid]) {
+        } else if(target > matrix[row][mid]) {
             st = mid + 1;
         } else {
             end = mid - 1;
@@ -27,7 +27,7 @@ bool searchInMatrix(vector<vector<int>>& matrix, int target) {
     while(startRow <= endRow) {
         int midRow = startRow + (endRow - startRow) / 2;
         if(target >= matrix[midRow][0] && target <= matrix[midRow][n-1]) {
-            return searchInRow(matrix, target, midRow)
+            return searchInRow(matrix, target, midRow);
         } else if(target >= matrix[midRow][0]) {
             startRow = midRow + 1;
         } else {
