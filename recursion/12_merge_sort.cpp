@@ -43,7 +43,7 @@ void mergeSort(vector<int>& arr, int st, int end) {
 }
 
 int main() {
-    vector<int> arr = {12, 31, 35, 8, 3, 1};
+    vector<int> arr = {12, 31, 35, 81, 23, 1};
 
     mergeSort(arr, 0, arr.size()-1);
 
