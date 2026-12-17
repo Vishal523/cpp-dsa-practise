@@ -23,7 +23,7 @@ void printSubsets(vector<int>& arr, vector<int>& ans, int i){
 }
 
 int main() {
-    vector<int> arr = {1,2,3,4};
+    vector<int> arr = {1,2,3};
     vector<int> ans;            // stores subsets
 
     printSubsets(arr,ans,0);
