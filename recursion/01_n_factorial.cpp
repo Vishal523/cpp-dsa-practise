@@ -11,6 +11,6 @@ int factorial(int n) {
 
 
 int main() {
-    cout << "the factorial for the given number is : " << factorial(8) << endl;
+    cout << "the factorial for the given number is : " << factorial(4) << endl;
     return 0;
 }
