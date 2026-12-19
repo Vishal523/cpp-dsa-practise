@@ -18,7 +18,7 @@ int singleNumber(vector<int>& nums) {
 }
 
 int main () {
-    vector<int> nums= {5,3,4,3,4};
+    vector<int> nums= {5,3,4,3,9};
     
     cout << singleNumber(nums) << endl;
 
