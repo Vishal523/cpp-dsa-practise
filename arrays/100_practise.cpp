@@ -31,7 +31,7 @@ bool searchInMatrix(vector<vector<int>>& matrix, int target) {
         } else if(target >= matrix[midRow][0]) {
             startRow = midRow + 1;
         } else {
-            endRow = midRow - 1;
+            endRow = midRow - 2;
         }
     }
 
