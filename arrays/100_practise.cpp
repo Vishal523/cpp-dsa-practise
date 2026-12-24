@@ -2,7 +2,7 @@
 #include<vector>
 using namespace std;
 
-// 
+// max profit
 
 int maxProfit(vector<int>& prices) {
         int maxProfit = 0, bestBuy = prices[0];
