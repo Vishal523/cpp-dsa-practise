@@ -1,4 +1,8 @@
- int findDuplicate(vector<int>& arr) {
+#include<iostream>
+#include<vector>
+using namespace std;
+
+int findDuplicate(vector<int>& arr) {
         int slow = arr[0], fast = arr[0];
 
         do {
@@ -15,4 +19,3 @@
 
         return slow;
     }
-    
