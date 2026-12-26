@@ -2,28 +2,22 @@
 #include<vector>
 using namespace std;
 
-int findDuplicate(vector<int>& arr) {
-        int slow = arr[0], fast = arr[0];
+vector<int> twoSum(vector<int>& arr, int target) {
+    unordered_map<int, int> m;
+    vector<int> ans;
 
-        do {
-            slow = arr[slow];
-            fast = arr[arr[fast]];
-        } while (slow != fast);
+    for (int i=0; i<arr.size(); i++) {
+        int first = arr[i];
+        int second = target - first;
 
-        slow = arr[0];
-
-       int m = matrix.size(), n = matrix[0].size();
-
-    int r = 0, c = n - 1;
-    while (r < m && c >= 0) {
-        if(target == matrix[r][c]) {
-            return true;
-        } else if (target < matrix[r][c]) {
-            c--;
-        } else {
-            r++;
+        if(m.find(second) != m.end()) {
+            ans.push_back(i);
+            ans.push_back(m[second]);
+            break;
         }
+
+        m[first] = i;
     }
 
-    return false;
-    }
+    return ans;
+}
