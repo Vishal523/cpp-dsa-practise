@@ -44,7 +44,7 @@ void sortCColour(vector<int>& nums) {       // Dutch National Flag Algorithm
 }
 
 int main() {
-    vector<int> nums = {2, 0, 2, 1, 1, 0};
+    vector<int> nums = {2, 0, 2, 3, 3, 0};
 
     sortCColour(nums);
 
