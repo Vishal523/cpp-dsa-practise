@@ -19,6 +19,6 @@ int maxProfit(vector<int>& prices) {
 }
 
 int main() {
-    vector<int> prices = {7,1,5,3,6,2};
+    vector<int> prices = {7,9,5,3,6,2};
     cout << " Max profit = " << maxProfit(prices) << endl;
 }
